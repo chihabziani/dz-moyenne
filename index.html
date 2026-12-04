@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DZ معدل</title>
+<style>
+*{box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#f1f5f9;
+margin:0;padding:20px;color:#172554
+}
+.container{
+max-width:500px;margin:auto;
+background:white;padding:22px;
+border-radius:18px;
+box-shadow:0 4px 15px #0001
+}
+h1{text-align:center;color:#2563eb}
+p{text-align:center;color:#64748b}
+.row{
+display:grid;grid-template-columns:1fr 65px 65px;
+gap:7px;margin:12px 0;align-items:center
+}
+input{
+width:100%;padding:11px;
+border:1px solid #cbd5e1;
+border-radius:8px;font-size:15px
+}
+button{
+border:0;padding:13px;border-radius:9px;
+background:#2563eb;color:white;
+font-size:16px;cursor:pointer
+}
+.remove{background:#ef4444;padding:9px}
+.actions{display:flex;gap:8px;margin-top:15px}
+.actions button{flex:1}
+.result{
+margin-top:20px;padding:20px;
+background:#eff6ff;border-radius:12px;
+text-align:center
+}
+.result strong{font-size:32px;color:#2563eb}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🇩🇿 DZ معدل</h1>
+<p>حاسبة المعدل الدراسي للثانوي</p>
+
+<div id="subjects"></div>
+
+<button onclick="addSubject()" style="width:100%">
++ إضافة مادة
+</button>
+
+<div class="actions">
+<button onclick="calculate()">احسب المعدل</button>
+<button onclick="reset()">مسح</button>
+</div>
+
+<div class="result">
+<p>معدلك الدراسي</p>
+<strong id="average">0.00</strong>
+<p id="message">أدخل علاماتك للبدء</p>
+</div>
+<small>أدخل علامة كل مادة ومعاملها لحساب المعدل.</small>
+</div>
+
+<script>
+const subjects=document.getElementById("subjects");
+
+function addSubject(name="",grade="",coef="1"){
+const row=document.createElement("div");
+row.className="row";
+row.innerHTML=`
+<input placeholder="اسم المادة" value="${name}">
+<input type="number" min="0" max="20" step="0.01"
+placeholder="العلامة" value="${grade}">
+<input type="number" min="0.01" step="0.01"
+placeholder="المعامل" value="${coef}">
+<button class="remove" onclick="this.parentElement.remove()">×</button>
+`;
+subjects.appendChild(row);
+}
+
+[
+"الرياضيات","العلوم الطبيعية","الفيزياء",
+"اللغة العربية","اللغة الفرنسية","اللغة الإنجليزية",
+"التاريخ والجغرافيا","التربية الإسلامية",
+"الإعلام الآلي","التربية البدنية"
+].forEach(s=>addSubject(s));
+
+function calculate(){
+let total=0, coefficients=0;
+for(const row of subjects.children){
+const inputs=row.querySelectorAll("input");
+const grade=Number(inputs[1].value);
+const coef=Number(inputs[2].value);
+if(inputs[0].value.trim()==="" ||
+inputs[1].value==="" || inputs[2].value==="" ||
+!Number.isFinite(grade) || !Number.isFinite(coef) ||
+grade<0 || grade>20 || coef<=0){
+alert("تأكد من إدخال جميع المواد والعلامات والمعاملات بشكل صحيح.");
+return;
+}
+total+=grade*coef;
+coefficients+=coef;
+}
+if(coefficients===0)return;
+const avg=total/coefficients;
+document.getElementById("average").textContent=avg.toFixed(2);
+document.getElementById("message").textContent=
+avg>=10?"مبروك! نجحت 🎉":"واصل الاجتهاد، تستطيع التحسن 💪";
+}
+
+function reset(){
+subjects.innerHTML="";
+document.getElementById("average").textContent="0.00";
+document.getElementById("message").textContent="أدخل علاماتك للبدء";
+}
+</script>
+</body>
+</html>
+
+HTML
