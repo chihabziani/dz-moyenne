@@ -173,6 +173,62 @@ function resetAll() {
 }
 
 resetAll();
+function saveData() {
+  const data = [];
+
+  document.querySelectorAll("#subjects tr").forEach(row => {
+    data.push({
+      name: row.querySelector(".subject").value,
+      grade: row.querySelector(".grade").value,
+      continuous: row.querySelector(".continuous").value,
+      exam: row.querySelector(".exam").value,
+      coefficient: row.querySelector(".coefficient").value
+    });
+  });
+
+  localStorage.setItem("dzMoyenneData", JSON.stringify(data));
+  localStorage.setItem("dzMoyenneResult",
+    document.getElementById("result").textContent);
+}
+
+function loadData() {
+  const saved = localStorage.getItem("dzMoyenneData");
+
+  if (saved) {
+    try {
+      const data = JSON.parse(saved);
+
+      if (Array.isArray(data)) {
+        document.getElementById("subjects").innerHTML = "";
+
+        data.forEach(item => {
+          addSubject(item.name || "");
+          const row = document.querySelector("#subjects tr:last-child");
+
+          row.querySelector(".grade").value = item.grade || "";
+          row.querySelector(".continuous").value = item.continuous || "";
+          row.querySelector(".exam").value = item.exam || "";
+          row.querySelector(".coefficient").value = item.coefficient || "1";
+        });
+
+        document.getElementById("result").textContent =
+          localStorage.getItem("dzMoyenneResult") || "المعدل العام: --";
+      }
+    } catch (error) {
+      console.log("تعذر تحميل البيانات");
+    }
+  }
+}
+
+loadData();
+
+document.getElementById("subjects").addEventListener("input", saveData);
+document.getElementById("subjects").addEventListener("change", saveData);
+
+new MutationObserver(saveData).observe(
+  document.getElementById("subjects"),
+  { childList: true }
+);
 </script>
 </body>
 </html>
