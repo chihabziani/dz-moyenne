@@ -1,4 +1,8 @@
 
+
+
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -130,7 +134,7 @@ button {
 </table>
 
 <div style="text-align:center">
-<button onclick="addSubject()">+ إضافة مادة</button>
+<button onclick="addSubject(); saveData();">+ إضافة مادة</button>
 <button onclick="calculate()">احسب المعدل</button>
 <button onclick="resetAll()" style="background:#64748b">إعادة ضبط</button>
 </div>
@@ -155,16 +159,23 @@ const defaultSubjects = [
 ];
 
 function addSubject(name = "") {
+
   const row = document.createElement("tr");
 
   row.innerHTML = `
     <td><input class="subject" type="text" placeholder="اسم المادة"></td>
-    <td><input class="grade" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
-    <td><input class="continuous" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
-    <td><input class="exam" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
-    <td><input class="coefficient" type="number" min="1" step="1" value="1"></td>
+
+    <td><input class="grade" type="number" min="0" max="20" step="0.25" placeholder="0-20" oninput="calculate()"></td>
+
+    <td><input class="continuous" type="number" min="0" max="20" step="0.25" placeholder="0-20" oninput="calculate()"></td>
+
+    <td><input class="exam" type="number" min="0" max="20" step="0.25" placeholder="0-20" oninput="calculate()"></td>
+
+    <td><input class="coefficient" type="number" min="1" step="1" value="1" oninput="calculate()"></td>
+
     <td class="average">--</td>
-    <td><button class="delete" onclick="this.closest('tr').remove(); calculate(); saveData();">حذف</button></td>
+
+    <td><button class="delete" onclick="this.closest('tr').remove(); calculate();">حذف</button></td>
   `;
 
   row.querySelector(".subject").value = name;
@@ -173,12 +184,14 @@ function addSubject(name = "") {
 }
 
 function calculate() {
+
   let total = 0;
   let coefficients = 0;
 
   const rows = document.querySelectorAll("#subjects tr");
 
   rows.forEach(row => {
+
     const grade = row.querySelector(".grade").value;
     const continuous = row.querySelector(".continuous").value;
     const exam = row.querySelector(".exam").value;
@@ -208,21 +221,27 @@ function calculate() {
 
     total += average * coefficient;
     coefficients += coefficient;
+
   });
 
-  if (coefficients === 0) {
-    document.getElementById("result").textContent =
-      "المعدل العام: --";
-  } else {
+  if (coefficients > 0) {
+
     document.getElementById("result").textContent =
       "المعدل العام: " + (total / coefficients).toFixed(2) + " / 20";
+
+  } else {
+
+    document.getElementById("result").textContent =
+      "المعدل العام: --";
+
   }
 
   saveData();
 }
 
 function resetAll() {
-  if (!confirm("هل تريد حذف جميع العلامات وإعادة ضبط الموقع؟")) {
+
+  if (!confirm("هل تريد إعادة ضبط جميع المواد والعلامات؟")) {
     return;
   }
 
@@ -238,9 +257,11 @@ function resetAll() {
 }
 
 function saveData() {
+
   const data = [];
 
   document.querySelectorAll("#subjects tr").forEach(row => {
+
     data.push({
       name: row.querySelector(".subject").value,
       grade: row.querySelector(".grade").value,
@@ -248,6 +269,7 @@ function saveData() {
       exam: row.querySelector(".exam").value,
       coefficient: row.querySelector(".coefficient").value
     });
+
   });
 
   localStorage.setItem("dzMoyenneData", JSON.stringify(data));
@@ -259,16 +281,21 @@ function saveData() {
 }
 
 function loadData() {
+
   const saved = localStorage.getItem("dzMoyenneData");
 
   if (saved) {
+
     try {
+
       const data = JSON.parse(saved);
 
       if (Array.isArray(data) && data.length > 0) {
+
         document.getElementById("subjects").innerHTML = "";
 
         data.forEach(item => {
+
           addSubject(item.name || "");
 
           const row = document.querySelector("#subjects tr:last-child");
@@ -277,29 +304,27 @@ function loadData() {
           row.querySelector(".continuous").value = item.continuous || "";
           row.querySelector(".exam").value = item.exam || "";
           row.querySelector(".coefficient").value = item.coefficient || "1";
+
         });
 
         return;
       }
+
     } catch (error) {
       console.log("تعذر تحميل البيانات");
     }
   }
 
   document.getElementById("subjects").innerHTML = "";
+
   defaultSubjects.forEach(name => addSubject(name));
 }
 
 loadData();
 calculate();
 
-document.getElementById("subjects").addEventListener("input", () => {
-  calculate();
-});
-
-document.getElementById("subjects").addEventListener("change", () => {
-  calculate();
-});
+document.getElementById("subjects").addEventListener("input", saveData);
+document.getElementById("subjects").addEventListener("change", saveData);
 
 new MutationObserver(saveData).observe(
   document.getElementById("subjects"),
@@ -313,4 +338,3 @@ async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>
-
