@@ -1,11 +1,11 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DZ معدل - التعليم الثانوي</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -14,6 +14,7 @@ body {
   padding: 20px;
   color: #172554;
 }
+
 .container {
   max-width: 850px;
   margin: auto;
@@ -22,19 +23,33 @@ body {
   border-radius: 15px;
   box-shadow: 0 4px 15px #0001;
 }
-h1 { text-align: center; color: #2563eb; }
-p { text-align: center; color: #64748b; }
+
+h1 {
+  text-align: center;
+  color: #2563eb;
+}
+
+p {
+  text-align: center;
+  color: #64748b;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 20px;
 }
+
 th, td {
   border: 1px solid #dbeafe;
   padding: 7px;
   text-align: center;
 }
-th { background: #dbeafe; }
+
+th {
+  background: #dbeafe;
+}
+
 input {
   width: 75px;
   max-width: 90%;
@@ -44,7 +59,11 @@ input {
   text-align: center;
   box-sizing: border-box;
 }
-.subject { width: 110px; }
+
+.subject {
+  width: 110px;
+}
+
 button {
   border: 0;
   padding: 11px 16px;
@@ -55,7 +74,11 @@ button {
   font-size: 15px;
   cursor: pointer;
 }
-.delete { background: #dc2626; }
+
+.delete {
+  background: #dc2626;
+}
+
 #result {
   margin-top: 20px;
   padding: 18px;
@@ -65,15 +88,28 @@ button {
   font-size: 22px;
   font-weight: bold;
 }
+
 @media(max-width:600px) {
-  body { padding: 8px; }
-  .container { padding: 10px; overflow-x: auto; }
-  table { min-width: 620px; }
+  body {
+    padding: 8px;
+  }
+
+  .container {
+    padding: 10px;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 620px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <h1>DZ معدل</h1>
 <p>حاسبة المعدل الفصلي للتعليم الثانوي</p>
 
@@ -89,8 +125,8 @@ button {
 <th>حذف</th>
 </tr>
 </thead>
-<tbody id="subjects">
-</tbody>
+
+<tbody id="subjects"></tbody>
 </table>
 
 <div style="text-align:center">
@@ -100,9 +136,11 @@ button {
 </div>
 
 <div id="result">المعدل العام: --</div>
+
 </div>
 
 <script>
+
 const defaultSubjects = [
 "الرياضيات",
 "العلوم الطبيعية",
@@ -118,61 +156,87 @@ const defaultSubjects = [
 
 function addSubject(name = "") {
   const row = document.createElement("tr");
+
   row.innerHTML = `
-    <td><input class="subject" type="text" placeholder="اسم المادة" value="${name}"></td>
+    <td><input class="subject" type="text" placeholder="اسم المادة"></td>
     <td><input class="grade" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
     <td><input class="continuous" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
     <td><input class="exam" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
     <td><input class="coefficient" type="number" min="1" step="1" value="1"></td>
     <td class="average">--</td>
-    <td><button class="delete" onclick="this.closest('tr').remove()">حذف</button></td>
+    <td><button class="delete" onclick="this.closest('tr').remove(); calculate(); saveData();">حذف</button></td>
   `;
+
+  row.querySelector(".subject").value = name;
+
   document.getElementById("subjects").appendChild(row);
 }
 
 function calculate() {
   let total = 0;
   let coefficients = 0;
+
   const rows = document.querySelectorAll("#subjects tr");
 
-  for (const row of rows) {
+  rows.forEach(row => {
     const grade = row.querySelector(".grade").value;
     const continuous = row.querySelector(".continuous").value;
     const exam = row.querySelector(".exam").value;
     const coefficient = Number(row.querySelector(".coefficient").value);
 
-    if (grade === "" || continuous === "" || exam === "" ||
-        Number(grade) < 0 || Number(grade) > 20 ||
-        Number(continuous) < 0 || Number(continuous) > 20 ||
-        Number(exam) < 0 || Number(exam) > 20 ||
-        !Number.isFinite(coefficient) || coefficient <= 0) {
-      alert("يرجى إدخال العلامات والمعاملات بشكل صحيح لكل المواد.");
+    const averageCell = row.querySelector(".average");
+
+    if (grade === "" || continuous === "" || exam === "") {
+      averageCell.textContent = "--";
       return;
     }
 
-    const average = (Number(grade) + Number(continuous) + 2 * Number(exam)) / 4;
-    row.querySelector(".average").textContent = average.toFixed(2);
+    if (
+      Number(grade) < 0 || Number(grade) > 20 ||
+      Number(continuous) < 0 || Number(continuous) > 20 ||
+      Number(exam) < 0 || Number(exam) > 20 ||
+      !Number.isFinite(coefficient) || coefficient <= 0
+    ) {
+      averageCell.textContent = "--";
+      return;
+    }
+
+    const average =
+      (Number(grade) + Number(continuous) + 2 * Number(exam)) / 4;
+
+    averageCell.textContent = average.toFixed(2);
 
     total += average * coefficient;
     coefficients += coefficient;
-  }
+  });
 
   if (coefficients === 0) {
-    alert("أضف مادة واحدة على الأقل.");
-    return;
+    document.getElementById("result").textContent =
+      "المعدل العام: --";
+  } else {
+    document.getElementById("result").textContent =
+      "المعدل العام: " + (total / coefficients).toFixed(2) + " / 20";
   }
 
-  document.getElementById("result").textContent =
-    "المعدل العام: " + (total / coefficients).toFixed(2) + " / 20";
+  saveData();
 }
 
 function resetAll() {
+  if (!confirm("هل تريد حذف جميع العلامات وإعادة ضبط الموقع؟")) {
+    return;
+  }
+
   document.getElementById("subjects").innerHTML = "";
+
   defaultSubjects.forEach(name => addSubject(name));
-  document.getElementById("result").textContent = "المعدل العام: --";
+
+  document.getElementById("result").textContent =
+    "المعدل العام: --";
+
+  localStorage.removeItem("dzMoyenneData");
+  localStorage.removeItem("dzMoyenneResult");
 }
 
-resetAll();
 function saveData() {
   const data = [];
 
@@ -187,8 +251,11 @@ function saveData() {
   });
 
   localStorage.setItem("dzMoyenneData", JSON.stringify(data));
-  localStorage.setItem("dzMoyenneResult",
-    document.getElementById("result").textContent);
+
+  localStorage.setItem(
+    "dzMoyenneResult",
+    document.getElementById("result").textContent
+  );
 }
 
 function loadData() {
@@ -198,11 +265,12 @@ function loadData() {
     try {
       const data = JSON.parse(saved);
 
-      if (Array.isArray(data)) {
+      if (Array.isArray(data) && data.length > 0) {
         document.getElementById("subjects").innerHTML = "";
 
         data.forEach(item => {
           addSubject(item.name || "");
+
           const row = document.querySelector("#subjects tr:last-child");
 
           row.querySelector(".grade").value = item.grade || "";
@@ -211,25 +279,38 @@ function loadData() {
           row.querySelector(".coefficient").value = item.coefficient || "1";
         });
 
-        document.getElementById("result").textContent =
-          localStorage.getItem("dzMoyenneResult") || "المعدل العام: --";
+        return;
       }
     } catch (error) {
       console.log("تعذر تحميل البيانات");
     }
   }
+
+  document.getElementById("subjects").innerHTML = "";
+  defaultSubjects.forEach(name => addSubject(name));
 }
 
 loadData();
+calculate();
 
-document.getElementById("subjects").addEventListener("input", saveData);
-document.getElementById("subjects").addEventListener("change", saveData);
+document.getElementById("subjects").addEventListener("input", () => {
+  calculate();
+});
+
+document.getElementById("subjects").addEventListener("change", () => {
+  calculate();
+});
 
 new MutationObserver(saveData).observe(
   document.getElementById("subjects"),
   { childList: true }
 );
+
 </script>
-<script data-goatcounter="https://dzmoyenne.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script data-goatcounter="https://dzmoyenne.goatcounter.com/count"
+async src="//gc.zgo.at/count.js"></script>
+
 </body>
 </html>
+
