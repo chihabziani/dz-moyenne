@@ -1,25 +1,27 @@
 
-
  
-   
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DZ معدل - التعليم الثانوي</title>
-<meta name="description" content="DZ معدل أداة مجانية لمساعدة تلاميذ التعليم الثانوي على حساب المعدل الفصلي مع شرح طريقة الحساب والأمثلة.">
+
+<title>DZ معدل | حاسبة المعدل الثانوي</title>
+
+<meta name="description" content="DZ معدل موقع مجاني لحساب المعدل الفصلي للتعليم الثانوي، مع شرح طريقة الحساب وأمثلة تطبيقية.">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
   margin: 0;
   padding: 15px;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
   color: #172554;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .container {
@@ -27,23 +29,41 @@ body {
   margin: auto;
 }
 
-h1 {
+header {
   text-align: center;
-  color: #1d4ed8;
+  padding: 20px 10px;
 }
 
-.subtitle {
-  text-align: center;
+header h1 {
+  color: #1d4ed8;
+  font-size: 32px;
+  margin: 0;
+}
+
+header p {
   color: #64748b;
-  margin-bottom: 25px;
+}
+
+.section {
+  background: white;
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+h2 {
+  color: #1d4ed8;
+  font-size: 21px;
+}
+
+h3 {
+  color: #1e40af;
+  font-size: 17px;
 }
 
 .table-container {
   overflow-x: auto;
-  background: white;
-  border-radius: 12px;
-  padding: 10px;
-  box-shadow: 0 2px 8px #00000010;
 }
 
 table {
@@ -54,8 +74,8 @@ table {
 
 th, td {
   padding: 10px 6px;
-  border-bottom: 1px solid #e2e8f0;
   text-align: center;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 th {
@@ -72,7 +92,9 @@ input {
   font-size: 14px;
 }
 
-.subject { width: 125px; }
+.subject {
+  width: 125px;
+}
 
 .average {
   font-weight: bold;
@@ -85,7 +107,7 @@ button {
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
-  margin: 5px;
+  margin: 4px;
 }
 
 .add-btn {
@@ -124,9 +146,9 @@ button {
 }
 
 .summary-box h3 {
-  font-size: 14px;
   color: #64748b;
-  margin: 0 0 10px;
+  font-size: 14px;
+  margin: 0 0 8px;
 }
 
 .summary-box p {
@@ -136,55 +158,53 @@ button {
   margin: 0;
 }
 
-.result-box { background: #dbeafe; }
+.result-box {
+  background: #dbeafe;
+}
+
 .result-box p {
   color: #1e40af;
   font-size: 28px;
 }
 
-.explanation {
-  background: white;
-  padding: 20px;
-  margin-top: 25px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #00000010;
-}
-
-.explanation h2 {
-  color: #1d4ed8;
-  font-size: 21px;
-}
-
-.explanation h3 {
-  color: #1e40af;
-  font-size: 17px;
-  margin-top: 22px;
-}
-
 .formula {
   background: #eff6ff;
-  padding: 13px;
+  padding: 14px;
+  margin: 12px 0;
   border-radius: 8px;
   text-align: center;
-  direction: rtl;
-  font-weight: bold;
   color: #1e40af;
+  font-weight: bold;
   overflow-wrap: anywhere;
 }
 
 .example {
   background: #f8fafc;
+  padding: 14px;
   border-right: 4px solid #2563eb;
-  padding: 12px;
-  border-radius: 7px;
-  margin: 12px 0;
+  border-radius: 8px;
+  margin: 15px 0;
 }
 
 footer {
   text-align: center;
-  color: #94a3b8;
-  margin-top: 25px;
-  font-size: 12px;
+  color: #64748b;
+  font-size: 13px;
+  padding: 20px;
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 8px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+
+  .section {
+    padding: 12px;
+  }
 }
 </style>
 </head>
@@ -193,8 +213,14 @@ footer {
 
 <div class="container">
 
-<h1>DZ معدل</h1>
-<p class="subtitle">حاسبة المعدل الفصلي - التعليم الثانوي</p>
+<header>
+  <h1>DZ معدل</h1>
+  <p>حاسبة المعدل الفصلي - التعليم الثانوي</p>
+</header>
+
+<section class="section">
+
+<h2>احسب معدلك الآن</h2>
 
 <div class="table-container">
 <table>
@@ -209,6 +235,7 @@ footer {
 <th>حذف</th>
 </tr>
 </thead>
+
 <tbody id="subjects"></tbody>
 </table>
 </div>
@@ -219,6 +246,7 @@ footer {
 </div>
 
 <div class="summary">
+
 <div class="summary-box">
 <h3>مجموع المعاملات</h3>
 <p id="totalCoefficients">0</p>
@@ -233,54 +261,66 @@ footer {
 <h3>المعدل العام</h3>
 <p id="result">--</p>
 </div>
+
 </div>
+</section>
 
-<section class="explanation">
+<section class="section">
 
-<h2>كيفية حساب المعدل الفصلي في التعليم الثانوي؟</h2>
+<h2>كيفية حساب المعدل الفصلي؟</h2>
 
 <p>
-يتيح لك موقع DZ معدل حساب معدلك الفصلي بسهولة. أدخل علامات الفرض والتقويم المستمر والاختبار، ثم أدخل معامل كل مادة للحصول على المعدل العام.
+يساعدك موقع DZ معدل على حساب معدلك الفصلي في التعليم الثانوي بسهولة. أدخل علاماتك ومعاملات المواد، وستظهر النتائج تلقائياً.
 </p>
 
-<h3>1. كيفية حساب معدل المادة؟</h3>
+<h3>1- حساب معدل المادة</h3>
 
 <p>
-يتم حساب معدل المادة باستعمال العلامات الثلاث وفق الطريقة المعتمدة في هذه الحاسبة:
+لحساب معدل المادة نستعمل الفرض والتقويم المستمر والاختبار وفق الطريقة التالية:
 </p>
 
 <div class="formula">
-معدل المادة = ((الفرض + التقويم المستمر) ÷ 2 + الاختبار × 2) ÷ 3
+معدل المادة = ((الفرض + التقويم المستمر) ÷ 2 + (الاختبار × 2)) ÷ 3
 </div>
 
 <div class="example">
 <strong>مثال تطبيقي:</strong>
+
 <ul>
-<li>علامة الفرض: 14</li>
+<li>الفرض: 14</li>
 <li>التقويم المستمر: 16</li>
-<li>علامة الاختبار: 15</li>
+<li>الاختبار: 15</li>
 </ul>
-الحساب:
+
+المرحلة الأولى:
 <br>
 (14 + 16) ÷ 2 = 15
+
+<br><br>
+
+المرحلة الثانية:
 <br>
 15 + (15 × 2) = 45
+
+<br><br>
+
+المرحلة الثالثة:
 <br>
 45 ÷ 3 = 15
-<br>
-<strong>معدل المادة = 15 من 20.</strong>
+
+<p><strong>معدل المادة هو 15 من 20.</strong></p>
 </div>
 
-<h3>2. ما هو معامل المادة؟</h3>
+<h3>2- ما هو معامل المادة؟</h3>
 
 <p>
-المعامل هو العدد الذي يحدد وزن المادة في حساب المعدل العام. فالمادة ذات المعامل الأكبر يكون تأثيرها أكبر في المعدل العام.
+المعامل هو قيمة تحدد وزن المادة في المعدل العام. كلما كان المعامل أكبر، كان تأثير المادة أكبر في المعدل العام.
 </p>
 
-<h3>3. كيفية حساب المعدل العام؟</h3>
+<h3>3- حساب المعدل العام</h3>
 
 <p>
-بعد حساب معدلات المواد، نضرب معدل كل مادة في معاملها، ثم نجمع النتائج ونقسمها على مجموع المعاملات.
+نضرب معدل كل مادة في معاملها، ثم نجمع النتائج، وبعد ذلك نقسم مجموع النتائج على مجموع المعاملات.
 </p>
 
 <div class="formula">
@@ -288,41 +328,49 @@ footer {
 </div>
 
 <div class="example">
-<strong>مثال توضيحي:</strong>
+<strong>مثال:</strong>
+
 <ul>
-<li>مادة معدلها 15 ومعاملها 4: النتيجة 60.</li>
-<li>مادة معدلها 12 ومعاملها 3: النتيجة 36.</li>
+<li>المادة الأولى: معدل 15 ومعامل 4.</li>
+<li>المادة الثانية: معدل 12 ومعامل 3.</li>
 </ul>
+
+15 × 4 = 60
+
+<br>
+12 × 3 = 36
+
+<br>
 مجموع النتائج = 96
+
 <br>
 مجموع المعاملات = 7
+
 <br>
-المعدل العام = 96 ÷ 7 = 13.71
+96 ÷ 7 = 13.71
+
+<p><strong>المعدل العام هو 13.71.</strong></p>
 </div>
 
-<h3>4. كيفية استعمال حاسبة DZ معدل؟</h3>
+<h3>4- كيفية استعمال الحاسبة؟</h3>
 
 <ol>
-<li>اكتب اسم كل مادة.</li>
-<li>أدخل علامة الفرض.</li>
-<li>أدخل علامة التقويم المستمر.</li>
-<li>أدخل علامة الاختبار.</li>
+<li>أدخل اسم المادة.</li>
+<li>اكتب علامة الفرض.</li>
+<li>اكتب علامة التقويم المستمر.</li>
+<li>اكتب علامة الاختبار.</li>
 <li>أدخل معامل المادة.</li>
-<li>ستظهر معدلات المواد والمعدل العام تلقائياً.</li>
+<li>ستظهر النتائج والمعدل العام تلقائياً.</li>
 </ol>
 
 <p>
-يمكنك إضافة مادة جديدة أو حذف مادة، كما يتم حفظ البيانات تلقائياً على جهازك.
-</p>
-
-<p>
-<strong>DZ معدل</strong> أداة تعليمية مجانية تهدف إلى تسهيل حساب المعدلات ومساعدة التلاميذ على متابعة نتائجهم الدراسية.
+يمكنك إضافة مواد أخرى أو حذف المواد التي لا تحتاج إليها. وتحفظ الحاسبة بياناتك تلقائياً على نفس الجهاز والمتصفح.
 </p>
 
 </section>
 
 <footer>
-DZ معدل - حاسبة المعدل الدراسي
+<p>DZ معدل - أداة تعليمية مجانية لحساب المعدلات الدراسية.</p>
 </footer>
 
 </div>
@@ -345,16 +393,22 @@ const defaultSubjects = [
 
 const subjectsBody = document.getElementById("subjects");
 
-function addSubject(name = "", grade = "", continuous = "", exam = "", coefficient = "1") {
+function addSubject(
+  name = "",
+  grade = "",
+  continuous = "",
+  exam = "",
+  coefficient = "1"
+) {
   const row = document.createElement("tr");
 
   row.innerHTML = `
     <td><input class="subject" type="text" placeholder="المادة"></td>
-    <td><input class="grade" type="number" min="0" max="20" step="0.25" placeholder="0"></td>
-    <td><input class="continuous" type="number" min="0" max="20" step="0.25" placeholder="0"></td>
-    <td><input class="exam" type="number" min="0" max="20" step="0.25" placeholder="0"></td>
+    <td><input class="grade" type="number" min="0" max="20" step="0.25"></td>
+    <td><input class="continuous" type="number" min="0" max="20" step="0.25"></td>
+    <td><input class="exam" type="number" min="0" max="20" step="0.25"></td>
     <td class="average">--</td>
-    <td><input class="coefficient" type="number" min="0" step="1" placeholder="1"></td>
+    <td><input class="coefficient" type="number" min="0" step="1"></td>
     <td><button class="delete-btn" type="button">حذف</button></td>
   `;
 
@@ -378,24 +432,25 @@ function calculate() {
   let weightedTotal = 0;
 
   subjectsBody.querySelectorAll("tr").forEach(row => {
-    const gradeInput = row.querySelector(".grade").value;
-    const continuousInput = row.querySelector(".continuous").value;
-    const examInput = row.querySelector(".exam").value;
-    const coefficientInput = row.querySelector(".coefficient").value;
+    const gradeValue = row.querySelector(".grade").value;
+    const continuousValue = row.querySelector(".continuous").value;
+    const examValue = row.querySelector(".exam").value;
+    const coefficientValue = row.querySelector(".coefficient").value;
+
     const averageCell = row.querySelector(".average");
 
     if (
-      gradeInput === "" ||
-      continuousInput === "" ||
-      examInput === ""
+      gradeValue === "" ||
+      continuousValue === "" ||
+      examValue === ""
     ) {
       averageCell.textContent = "--";
       return;
     }
 
-    const grade = Number(gradeInput);
-    const continuous = Number(continuousInput);
-    const exam = Number(examInput);
+    const grade = Number(gradeValue);
+    const continuous = Number(continuousValue);
+    const exam = Number(examValue);
 
     const validMarks = [grade, continuous, exam].every(
       value => Number.isFinite(value) && value >= 0 && value <= 20
@@ -411,10 +466,10 @@ function calculate() {
 
     averageCell.textContent = average.toFixed(2);
 
-    const coefficient = Number(coefficientInput);
+    const coefficient = Number(coefficientValue);
 
     if (
-      coefficientInput !== "" &&
+      coefficientValue !== "" &&
       Number.isFinite(coefficient) &&
       coefficient > 0
     ) {
@@ -506,8 +561,11 @@ loadData();
 calculate();
 </script>
 
-<script data-goatcounter="https://dzmoyenne.goatcounter.com/count"
-async src="//gc.zgo.at/count.js"></script>
+<script
+data-goatcounter="https://dzmoyenne.goatcounter.com/count"
+async
+src="//gc.zgo.at/count.js">
+</script>
 
 </body>
 </html>
