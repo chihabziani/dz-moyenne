@@ -1,15 +1,17 @@
 
+
+ 
+   
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DZ معدل - التعليم الثانوي</title>
+<meta name="description" content="DZ معدل أداة مجانية لمساعدة تلاميذ التعليم الثانوي على حساب المعدل الفصلي مع شرح طريقة الحساب والأمثلة.">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   font-family: Arial, sans-serif;
@@ -17,6 +19,7 @@ body {
   margin: 0;
   padding: 15px;
   color: #172554;
+  line-height: 1.7;
 }
 
 .container {
@@ -27,7 +30,6 @@ body {
 h1 {
   text-align: center;
   color: #1d4ed8;
-  margin-bottom: 8px;
 }
 
 .subtitle {
@@ -70,9 +72,7 @@ input {
   font-size: 14px;
 }
 
-.subject {
-  width: 125px;
-}
+.subject { width: 125px; }
 
 .average {
   font-weight: bold;
@@ -136,13 +136,48 @@ button {
   margin: 0;
 }
 
-.result-box {
-  background: #dbeafe;
-}
-
+.result-box { background: #dbeafe; }
 .result-box p {
   color: #1e40af;
   font-size: 28px;
+}
+
+.explanation {
+  background: white;
+  padding: 20px;
+  margin-top: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.explanation h2 {
+  color: #1d4ed8;
+  font-size: 21px;
+}
+
+.explanation h3 {
+  color: #1e40af;
+  font-size: 17px;
+  margin-top: 22px;
+}
+
+.formula {
+  background: #eff6ff;
+  padding: 13px;
+  border-radius: 8px;
+  text-align: center;
+  direction: rtl;
+  font-weight: bold;
+  color: #1e40af;
+  overflow-wrap: anywhere;
+}
+
+.example {
+  background: #f8fafc;
+  border-right: 4px solid #2563eb;
+  padding: 12px;
+  border-radius: 7px;
+  margin: 12px 0;
 }
 
 footer {
@@ -158,7 +193,7 @@ footer {
 
 <div class="container">
 
-<h1> DZ معدل </h1>
+<h1>DZ معدل</h1>
 <p class="subtitle">حاسبة المعدل الفصلي - التعليم الثانوي</p>
 
 <div class="table-container">
@@ -184,7 +219,6 @@ footer {
 </div>
 
 <div class="summary">
-
 <div class="summary-box">
 <h3>مجموع المعاملات</h3>
 <p id="totalCoefficients">0</p>
@@ -199,8 +233,93 @@ footer {
 <h3>المعدل العام</h3>
 <p id="result">--</p>
 </div>
-
 </div>
+
+<section class="explanation">
+
+<h2>كيفية حساب المعدل الفصلي في التعليم الثانوي؟</h2>
+
+<p>
+يتيح لك موقع DZ معدل حساب معدلك الفصلي بسهولة. أدخل علامات الفرض والتقويم المستمر والاختبار، ثم أدخل معامل كل مادة للحصول على المعدل العام.
+</p>
+
+<h3>1. كيفية حساب معدل المادة؟</h3>
+
+<p>
+يتم حساب معدل المادة باستعمال العلامات الثلاث وفق الطريقة المعتمدة في هذه الحاسبة:
+</p>
+
+<div class="formula">
+معدل المادة = ((الفرض + التقويم المستمر) ÷ 2 + الاختبار × 2) ÷ 3
+</div>
+
+<div class="example">
+<strong>مثال تطبيقي:</strong>
+<ul>
+<li>علامة الفرض: 14</li>
+<li>التقويم المستمر: 16</li>
+<li>علامة الاختبار: 15</li>
+</ul>
+الحساب:
+<br>
+(14 + 16) ÷ 2 = 15
+<br>
+15 + (15 × 2) = 45
+<br>
+45 ÷ 3 = 15
+<br>
+<strong>معدل المادة = 15 من 20.</strong>
+</div>
+
+<h3>2. ما هو معامل المادة؟</h3>
+
+<p>
+المعامل هو العدد الذي يحدد وزن المادة في حساب المعدل العام. فالمادة ذات المعامل الأكبر يكون تأثيرها أكبر في المعدل العام.
+</p>
+
+<h3>3. كيفية حساب المعدل العام؟</h3>
+
+<p>
+بعد حساب معدلات المواد، نضرب معدل كل مادة في معاملها، ثم نجمع النتائج ونقسمها على مجموع المعاملات.
+</p>
+
+<div class="formula">
+المعدل العام = مجموع (معدل المادة × معاملها) ÷ مجموع المعاملات
+</div>
+
+<div class="example">
+<strong>مثال توضيحي:</strong>
+<ul>
+<li>مادة معدلها 15 ومعاملها 4: النتيجة 60.</li>
+<li>مادة معدلها 12 ومعاملها 3: النتيجة 36.</li>
+</ul>
+مجموع النتائج = 96
+<br>
+مجموع المعاملات = 7
+<br>
+المعدل العام = 96 ÷ 7 = 13.71
+</div>
+
+<h3>4. كيفية استعمال حاسبة DZ معدل؟</h3>
+
+<ol>
+<li>اكتب اسم كل مادة.</li>
+<li>أدخل علامة الفرض.</li>
+<li>أدخل علامة التقويم المستمر.</li>
+<li>أدخل علامة الاختبار.</li>
+<li>أدخل معامل المادة.</li>
+<li>ستظهر معدلات المواد والمعدل العام تلقائياً.</li>
+</ol>
+
+<p>
+يمكنك إضافة مادة جديدة أو حذف مادة، كما يتم حفظ البيانات تلقائياً على جهازك.
+</p>
+
+<p>
+<strong>DZ معدل</strong> أداة تعليمية مجانية تهدف إلى تسهيل حساب المعدلات ومساعدة التلاميذ على متابعة نتائجهم الدراسية.
+</p>
+
+</section>
 
 <footer>
 DZ معدل - حاسبة المعدل الدراسي
@@ -212,16 +331,16 @@ DZ معدل - حاسبة المعدل الدراسي
 const STORAGE_KEY = "dzMoyenneSecondary";
 
 const defaultSubjects = [
-  "الرياضيات",
-  "العلوم الطبيعية",
-  "الفيزياء",
-  "اللغة العربية",
-  "اللغة الفرنسية",
-  "اللغة الإنجليزية",
-  "التاريخ والجغرافيا",
-  "التربية الإسلامية",
-  "الإعلام الآلي",
-  "التربية البدنية"
+"الرياضيات",
+"العلوم الطبيعية",
+"الفيزياء",
+"اللغة العربية",
+"اللغة الفرنسية",
+"اللغة الإنجليزية",
+"التاريخ والجغرافيا",
+"التربية الإسلامية",
+"الإعلام الآلي",
+"التربية البدنية"
 ];
 
 const subjectsBody = document.getElementById("subjects");
@@ -258,22 +377,18 @@ function calculate() {
   let totalCoefficients = 0;
   let weightedTotal = 0;
 
-  const rows = subjectsBody.querySelectorAll("tr");
-
-  rows.forEach(row => {
+  subjectsBody.querySelectorAll("tr").forEach(row => {
     const gradeInput = row.querySelector(".grade").value;
     const continuousInput = row.querySelector(".continuous").value;
     const examInput = row.querySelector(".exam").value;
     const coefficientInput = row.querySelector(".coefficient").value;
-
     const averageCell = row.querySelector(".average");
 
-    const marksEntered =
-      gradeInput !== "" &&
-      continuousInput !== "" &&
-      examInput !== "";
-
-    if (!marksEntered) {
+    if (
+      gradeInput === "" ||
+      continuousInput === "" ||
+      examInput === ""
+    ) {
       averageCell.textContent = "--";
       return;
     }
@@ -282,18 +397,14 @@ function calculate() {
     const continuous = Number(continuousInput);
     const exam = Number(examInput);
 
-    const validMarks =
-      [grade, continuous, exam].every(value =>
-        Number.isFinite(value) && value >= 0 && value <= 20
-      );
+    const validMarks = [grade, continuous, exam].every(
+      value => Number.isFinite(value) && value >= 0 && value <= 20
+    );
 
     if (!validMarks) {
       averageCell.textContent = "--";
       return;
     }
-
-    // طريقة حساب معدل المادة:
-    // ((الفرض + التقويم المستمر) / 2 + (الاختبار × 2)) / 3
 
     const average =
       ((grade + continuous) / 2 + (exam * 2)) / 3;
