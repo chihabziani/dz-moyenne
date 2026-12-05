@@ -1,8 +1,4 @@
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -20,7 +16,7 @@ body {
 }
 
 .container {
-  max-width: 850px;
+  max-width: 900px;
   margin: auto;
   background: white;
   padding: 20px;
@@ -56,7 +52,7 @@ th {
 
 input {
   width: 75px;
-  max-width: 90%;
+  max-width: 95%;
   padding: 8px 3px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
@@ -83,14 +79,26 @@ button {
   background: #dc2626;
 }
 
-#result {
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
   margin-top: 20px;
-  padding: 18px;
+}
+
+.result-box {
+  padding: 15px;
   border-radius: 10px;
   background: #eff6ff;
   text-align: center;
+}
+
+.result-box span {
+  display: block;
+  margin-top: 8px;
   font-size: 22px;
   font-weight: bold;
+  color: #2563eb;
 }
 
 @media(max-width:600px) {
@@ -104,7 +112,7 @@ button {
   }
 
   table {
-    min-width: 620px;
+    min-width: 700px;
   }
 }
 </style>
@@ -124,8 +132,8 @@ button {
 <th>الفرض</th>
 <th>التقويم المستمر</th>
 <th>الاختبار</th>
-<th>المعامل</th>
 <th>معدل المادة</th>
+<th>المعامل</th>
 <th>حذف</th>
 </tr>
 </thead>
@@ -134,12 +142,29 @@ button {
 </table>
 
 <div style="text-align:center">
-<button onclick="addSubject(); saveData();">+ إضافة مادة</button>
+<button onclick="addSubject(); calculate();">+ إضافة مادة</button>
 <button onclick="calculate()">احسب المعدل</button>
 <button onclick="resetAll()" style="background:#64748b">إعادة ضبط</button>
 </div>
 
-<div id="result">المعدل العام: --</div>
+<div class="results">
+
+  <div class="result-box">
+    مجموع المعاملات
+    <span id="totalCoefficients">0</span>
+  </div>
+
+  <div class="result-box">
+    مجموع (معدل المادة × معاملها)
+    <span id="weightedTotal">0</span>
+  </div>
+
+  <div class="result-box">
+    المعدل العام
+    <span id="result">-- / 20</span>
+  </div>
+
+</div>
 
 </div>
 
@@ -165,15 +190,15 @@ function addSubject(name = "") {
   row.innerHTML = `
     <td><input class="subject" type="text" placeholder="اسم المادة"></td>
 
-    <td><input class="grade" type="number" min="0" max="20" step="0.25" placeholder="0-20" oninput="calculate()"></td>
+    <td><input class="grade" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
 
-    <td><input class="continuous" type="number" min="0" max="20" step="0.25" placeholder="0-20" oninput="calculate()"></td>
+    <td><input class="continuous" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
 
-    <td><input class="exam" type="number" min="0" max="20" step="0.25" placeholder="0-20" oninput="calculate()"></td>
-
-    <td><input class="coefficient" type="number" min="1" step="1" value="1" oninput="calculate()"></td>
+    <td><input class="exam" type="number" min="0" max="20" step="0.25" placeholder="0-20"></td>
 
     <td class="average">--</td>
+
+    <td><input class="coefficient" type="number" min="1" step="1" value="1"></td>
 
     <td><button class="delete" onclick="this.closest('tr').remove(); calculate();">حذف</button></td>
   `;
@@ -214,8 +239,10 @@ function calculate() {
       return;
     }
 
+    // طريقة حساب معدل المادة الجديدة
     const average =
-      (Number(grade) + Number(continuous) + 2 * Number(exam)) / 4;
+      ((Number(grade) + Number(continuous)) / 2 +
+      (Number(exam) * 2)) / 3;
 
     averageCell.textContent = average.toFixed(2);
 
@@ -224,15 +251,20 @@ function calculate() {
 
   });
 
+  document.getElementById("totalCoefficients").textContent =
+    coefficients;
+
+  document.getElementById("weightedTotal").textContent =
+    total.toFixed(2);
+
   if (coefficients > 0) {
 
     document.getElementById("result").textContent =
-      "المعدل العام: " + (total / coefficients).toFixed(2) + " / 20";
+      (total / coefficients).toFixed(2) + " / 20";
 
   } else {
 
-    document.getElementById("result").textContent =
-      "المعدل العام: --";
+    document.getElementById("result").textContent = "-- / 20";
 
   }
 
@@ -249,8 +281,7 @@ function resetAll() {
 
   defaultSubjects.forEach(name => addSubject(name));
 
-  document.getElementById("result").textContent =
-    "المعدل العام: --";
+  calculate();
 
   localStorage.removeItem("dzMoyenneData");
   localStorage.removeItem("dzMoyenneResult");
@@ -273,11 +304,8 @@ function saveData() {
   });
 
   localStorage.setItem("dzMoyenneData", JSON.stringify(data));
-
-  localStorage.setItem(
-    "dzMoyenneResult",
-    document.getElementById("result").textContent
-  );
+  localStorage.setItem("dzMoyenneResult",
+    document.getElementById("result").textContent);
 }
 
 function loadData() {
@@ -303,7 +331,8 @@ function loadData() {
           row.querySelector(".grade").value = item.grade || "";
           row.querySelector(".continuous").value = item.continuous || "";
           row.querySelector(".exam").value = item.exam || "";
-          row.querySelector(".coefficient").value = item.coefficient || "1";
+          row.querySelector(".coefficient").value =
+            item.coefficient || "1";
 
         });
 
@@ -323,8 +352,8 @@ function loadData() {
 loadData();
 calculate();
 
-document.getElementById("subjects").addEventListener("input", saveData);
-document.getElementById("subjects").addEventListener("change", saveData);
+document.getElementById("subjects").addEventListener("input", calculate);
+document.getElementById("subjects").addEventListener("change", calculate);
 
 new MutationObserver(saveData).observe(
   document.getElementById("subjects"),
@@ -338,3 +367,4 @@ async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>
+
